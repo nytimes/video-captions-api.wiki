@@ -1,4 +1,3 @@
-# Endpoints
 
 ### Creating a new captions job
 
