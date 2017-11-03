@@ -148,4 +148,13 @@ Status: 200 OK
 ]
 ```
 
+### Caption Transcript
+Generate a transcript for a given captioning job as long as the captions have been successfully created
 
+```
+curl -X GET /jobs/{jobId}/transcript/{captionFormat}
+```
+Sample response for `GET localhost:8000/jobs/a5a88270-7ffd-47de-6eda-a0af96f48725/transcript/vtt`:
+```
+MARCIA MARCIA MARCIA!!! right now, less than two weeks till the Iowa caucuses. So that finish in Iowa. WHY AM I BEING PERSECUTED?! But it’s a small state with a population of three million people. So why do we care. So much about it. New York Times reporter trip Gabriel has been living in Des Moines for the past year to try and answer that question. It’s easy to get.
+```
