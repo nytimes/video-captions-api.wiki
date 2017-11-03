@@ -154,7 +154,60 @@ Generate a transcript for a given captioning job as long as the captions have be
 ```
 curl -X GET /jobs/{jobId}/transcript/{captionFormat}
 ```
-Sample response for `GET localhost:8000/jobs/a5a88270-7ffd-47de-6eda-a0af96f48725/transcript/vtt`:
+Sample response for `GET /jobs/a5a88270-7ffd-47de-6eda-a0af96f48725/transcript/vtt`:
 ```
 MARCIA MARCIA MARCIA!!! right now, less than two weeks till the Iowa caucuses. So that finish in Iowa. WHY AM I BEING PERSECUTED?! But it’s a small state with a population of three million people. So why do we care. So much about it. New York Times reporter trip Gabriel has been living in Des Moines for the past year to try and answer that question. It’s easy to get.
+```
+
+### Download Captions
+Download the captions for a successful job in the specified format
+```
+curl -X GET /jobs/{jobId}/download/{captionFormat}
+```
+Sample response for `GET /jobs/a5a88270-7ffd-47de-6eda-a0af96f48725/download/vtt`:
+```
+WEBVTT
+
+NOTE Paragraph
+
+00:00:09.240 --> 00:00:11.010
+MARCIA MARCIA MARCIA!!!
+
+00:00:11.010 --> 00:00:14.190
+right now, less than two
+weeks till the Iowa caucuses.
+
+00:00:14.190 --> 00:00:15.670
+So that finish in Iowa.
+
+00:00:15.670 --> 00:00:18.270
+WHY AM I BEING
+PERSECUTED?!
+
+00:00:18.270 --> 00:00:20.280
+But it’s a small state
+with a population
+
+00:00:20.280 --> 00:00:21.510
+of three million people.
+
+00:00:21.510 --> 00:00:22.360
+So why do we care.
+
+00:00:22.360 --> 00:00:24.180
+So much about it.
+
+00:00:24.180 --> 00:00:25.740
+New York Times
+reporter trip Gabriel
+
+00:00:25.740 --> 00:00:27.698
+has been living in Des
+Moines for the past year
+
+00:00:27.698 --> 00:00:29.550
+to try and answer that question.
+
+00:00:29.550 --> 00:00:31.220
+It’s easy to get.%
 ```
