@@ -14,7 +14,7 @@ Parameters
 |`provider_params` |object          | Any extra parameters that should be passed to provider.|
 |`output_types` |array[string]          |**Required.** List of types wanted from the captions provider.|
 
-Example:
+Example (3Play):
 ```
 $ curl -X POST localhost:8000/captions --data @- << EOF 
 {
@@ -57,7 +57,44 @@ Status: 201 Created
   "done": false
 }
 ```
+Example (Amara):
+```$ curl -X POST localhost:8000/captions --data @- << EOF
+{
+ "media_url":"https://vp.nyt.com/video.mp4",
+ "parent_id": "123",
+ "language": "en",
+ "provider": "amara",
+ "provider_params": {"subtitles_url": "https://storage.googleapis.com/caption.vtt", "sub_format": "vtt"}
+}
+EOF
+```
+Response:
+Status: 201 Created
 
+{
+  "id": "81e0e13b-e7d7-4064-7c3d-3989e177624b",
+  "parent_id": "123",
+  "media_url": "https://vp.nyt.com/video.mp4",
+  "status": "processing",
+  "provider": "3play",
+  "provider_params": {
+    "ProviderID": "1863943",
+    "ReviewURL":"https://amara.org/en/login-to-editor/ID/",
+    "SubVersion":"1",
+    "sub_format":"vtt",
+    "subtitles_url":"https://storage.googleapis.com/caption.vtt"
+  },
+  "created_at": "2017-08-03T16:13:56.540697064-04:00",
+  "outputs": [
+    {
+      "url": "",
+      "type": "vtt",
+      "filename": "video.vtt"
+    }
+  ],
+  "done": false
+}
+```
 ### Get Job
 
 Get a single job by id
