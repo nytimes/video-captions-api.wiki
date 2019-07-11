@@ -57,7 +57,9 @@ Status: 201 Created
   "done": false
 }
 ```
+
 Example (Amara):
+
 ```$ curl -X POST localhost:8000/captions --data @- << EOF
 {
  "media_url":"https://vp.nyt.com/video.mp4",
@@ -69,8 +71,10 @@ Example (Amara):
 EOF
 ```
 Response:
-Status: 201 Created
+
 ```
+Status: 201 Created
+
 {
   "id": "81e0e13b-e7d7-4064-7c3d-3989e177624b",
   "parent_id": "123",
