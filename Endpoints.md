@@ -21,7 +21,7 @@ $ curl -X POST localhost:8000/captions --data @- << EOF
  "media_url":"https://vp.nyt.com/video.mp4",
  "parent_id": "123",
  "provider": "3play",
- "provider_params": {"for_asr": "1"},
+ "provider_params": {"turnaround_level_id": "asr", "language_id": "1", "source_url": "https://vp.nyt.com/video.mp4", "callback_url": "https://callback.com" (optional)},
  "output_types": ["srt", "vtt"]
 }
 EOF
