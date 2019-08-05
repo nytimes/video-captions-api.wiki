@@ -21,7 +21,7 @@ $ curl -X POST localhost:8000/captions --data @- << EOF
  "media_url":"https://vp.nyt.com/video.mp4",
  "parent_id": "123",
  "provider": "3play",
- "provider_params": {"turnaround_level_id": "asr", "language_id": "1", "source_url": "https://vp.nyt.com/video.mp4", "callback_url": "https://callback.com" (optional)},
+ "provider_params": {"turnaround_level_id": "asr", "language_id": "1", "source_url": "https://vp.nyt.com/video.mp4", "callback": "https://callback.com" (optional)},
  "output_types": ["srt", "vtt"]
 }
 EOF
@@ -48,6 +48,46 @@ Status: 201 Created
       "type": "srt",
       "filename": "video.srt"
     },
+    {
+      "url": "",
+      "type": "vtt",
+      "filename": "video.vtt"
+    }
+  ],
+  "done": false
+}
+```
+
+Example (3play review):
+
+```curl -X POST localhost:8000/captions --data @- << EOF
+{
+ "media_url":"https://vp.nyt.com/video.mp4",
+ "language": "en",
+ "provider": "3play",
+ "provider_params": {"provider_id": "11118500" (the ID of the transcript/caption you want to review on the 3play side), "hours_until_expiration": "4"}
+}
+EOF
+```
+Response:
+
+```
+Status: 201 Created
+
+{
+  "id": "81e0e13b-e7d7-4064-7c3d-3989e177624b",
+  "parent_id": "123",
+  "media_url": "https://vp.nyt.com/video.mp4",
+  "status": "processing",
+  "provider": "3play",
+  "provider_params": {
+    "ProviderID": "11118500",
+    "ReviewURL":"http://external.3playmedia.com/transcripts/11118500/edit?exp_key=yWd9EeOiymheDgq7GSGdrHFC",
+    "hours_until_expiration":"4",
+    "provider_id":"11118500"
+  },
+  "created_at": "2017-08-03T16:13:56.540697064-04:00",
+  "outputs": [
     {
       "url": "",
       "type": "vtt",
